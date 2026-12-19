@@ -1,11 +1,11 @@
-import React from 'react';
-import { Box, Select, MenuItem, Typography } from '@mui/material';
-import { TradingPair } from '../types';
+import React from 'react'
+import { Box, Select, MenuItem, Typography } from '@mui/material'
+import { TradingPair } from '../types'
 
 interface TradingPairSelectorProps {
-  pairs: TradingPair[];
-  selectedPair: string;
-  onPairChange: (pair: string) => void;
+  pairs: TradingPair[]
+  selectedPair: string
+  onPairChange: (pair: string) => void
 }
 
 const TradingPairSelector: React.FC<TradingPairSelectorProps> = ({
@@ -37,7 +37,7 @@ const TradingPairSelector: React.FC<TradingPairSelectorProps> = ({
         ))}
       </Select>
     </Box>
-  );
-};
+  )
+}
 
-export default TradingPairSelector; 
+export default TradingPairSelector

@@ -1,9 +1,19 @@
-import React from 'react';
-import { OrderBook as OrderBookType, OrderBookEntry } from '../types';
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Typography, Box } from '@mui/material';
+import React from 'react'
+import { OrderBook as OrderBookType, OrderBookEntry } from '../types'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  Typography,
+  Box,
+} from '@mui/material'
 
 interface OrderBookProps {
-  orderBook: OrderBookType;
+  orderBook: OrderBookType
 }
 
 const OrderBook: React.FC<OrderBookProps> = ({ orderBook }) => {
@@ -11,22 +21,25 @@ const OrderBook: React.FC<OrderBookProps> = ({ orderBook }) => {
     return num.toLocaleString(undefined, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 8,
-    });
-  };
+    })
+  }
 
   const renderOrderBookSide = (entries: OrderBookEntry[], isBids: boolean) => {
     return (
-      <TableContainer component={Paper} sx={{ 
-        backgroundColor: 'transparent',
-        '& .MuiTableCell-root': {
-          py: 1,
-          fontSize: '0.875rem',
-          border: 'none',
-        },
-        '& .MuiTableRow-root:hover': {
-          backgroundColor: 'action.hover',
-        }
-      }}>
+      <TableContainer
+        component={Paper}
+        sx={{
+          backgroundColor: 'transparent',
+          '& .MuiTableCell-root': {
+            py: 1,
+            fontSize: '0.875rem',
+            border: 'none',
+          },
+          '& .MuiTableRow-root:hover': {
+            backgroundColor: 'action.hover',
+          },
+        }}
+      >
         <Table size="small">
           <TableHead>
             <TableRow>
@@ -38,10 +51,13 @@ const OrderBook: React.FC<OrderBookProps> = ({ orderBook }) => {
           <TableBody>
             {entries.map((entry, index) => (
               <TableRow key={index} hover>
-                <TableCell align="right" sx={{ 
-                  color: isBids ? 'success.main' : 'error.main',
-                  fontWeight: 'bold'
-                }}>
+                <TableCell
+                  align="right"
+                  sx={{
+                    color: isBids ? 'success.main' : 'error.main',
+                    fontWeight: 'bold',
+                  }}
+                >
                   {formatNumber(entry.price)}
                 </TableCell>
                 <TableCell align="right">{formatNumber(entry.amount)}</TableCell>
@@ -51,45 +67,55 @@ const OrderBook: React.FC<OrderBookProps> = ({ orderBook }) => {
           </TableBody>
         </Table>
       </TableContainer>
-    );
-  };
+    )
+  }
 
   return (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-      <Typography variant="h6" sx={{ mb: 2, fontWeight: 'bold' }}>Order Book</Typography>
-      <Box sx={{ 
-        display: 'grid', 
-        gridTemplateColumns: '1fr 1fr', 
-        gap: 2,
-        flex: 1,
-        '& .MuiPaper-root': {
-          backgroundColor: 'background.paper',
-          height: '100%',
-        }
-      }}>
+      <Typography variant="h6" sx={{ mb: 2, fontWeight: 'bold' }}>
+        Order Book
+      </Typography>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          gap: 2,
+          flex: 1,
+          '& .MuiPaper-root': {
+            backgroundColor: 'background.paper',
+            height: '100%',
+          },
+        }}
+      >
         <Box>
-          <Typography variant="subtitle2" sx={{ 
-            color: 'success.main',
-            fontWeight: 'bold',
-            mb: 1
-          }}>
+          <Typography
+            variant="subtitle2"
+            sx={{
+              color: 'success.main',
+              fontWeight: 'bold',
+              mb: 1,
+            }}
+          >
             Bids
           </Typography>
           {renderOrderBookSide(orderBook.bids, true)}
         </Box>
         <Box>
-          <Typography variant="subtitle2" sx={{ 
-            color: 'error.main',
-            fontWeight: 'bold',
-            mb: 1
-          }}>
+          <Typography
+            variant="subtitle2"
+            sx={{
+              color: 'error.main',
+              fontWeight: 'bold',
+              mb: 1,
+            }}
+          >
             Asks
           </Typography>
           {renderOrderBookSide(orderBook.asks, false)}
         </Box>
       </Box>
     </Box>
-  );
-};
+  )
+}
 
-export default OrderBook; 
+export default OrderBook

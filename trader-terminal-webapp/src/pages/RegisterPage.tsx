@@ -1,7 +1,7 @@
-import React from 'react';
-import { useForm } from 'react-hook-form';
-import { useNavigate, Link as RouterLink } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import React from 'react'
+import { useForm } from 'react-hook-form'
+import { useNavigate, Link as RouterLink } from 'react-router-dom'
+import { useSelector } from 'react-redux'
 import {
   Box,
   Card,
@@ -12,20 +12,20 @@ import {
   InputAdornment,
   IconButton,
   Alert,
-} from '@mui/material';
-import { Visibility, VisibilityOff } from '@mui/icons-material';
-import { RegisterFormData } from '../types/auth';
-import { useAppDispatch } from '../hooks/useAppDispatch';
-import { register as registerUser } from '../store/slices/authSlice';
-import { selectAuthLoading, selectAuthError } from '../store/selectors/auth';
+} from '@mui/material'
+import { Visibility, VisibilityOff } from '@mui/icons-material'
+import { RegisterFormData } from '../types/auth'
+import { useAppDispatch } from '../hooks/useAppDispatch'
+import { register as registerUser } from '../store/slices/authSlice'
+import { selectAuthLoading, selectAuthError } from '../store/selectors/auth'
 
 const RegisterPage: React.FC = () => {
-  const navigate = useNavigate();
-  const dispatch = useAppDispatch();
-  const isLoading = useSelector(selectAuthLoading);
-  const error = useSelector(selectAuthError);
-  const [showPassword, setShowPassword] = React.useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = React.useState(false);
+  const navigate = useNavigate()
+  const dispatch = useAppDispatch()
+  const isLoading = useSelector(selectAuthLoading)
+  const error = useSelector(selectAuthError)
+  const [showPassword, setShowPassword] = React.useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
 
   const {
     register,
@@ -38,31 +38,35 @@ const RegisterPage: React.FC = () => {
       password: '',
       confirmPassword: '',
     },
-  });
+  })
 
-  const password = watch('password');
+  const password = watch('password')
 
   const onSubmit = async (data: RegisterFormData) => {
-    const result = await dispatch(registerUser(data));
+    const result = await dispatch(registerUser(data))
     if (registerUser.fulfilled.match(result)) {
-      navigate('/trading');
+      navigate('/trading')
     }
-  };
+  }
 
   return (
-    <Box sx={{ 
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      minHeight: '100%',
-      p: 2
-    }}>
-      <Card sx={{ 
-        p: 3,
-        width: '100%',
-        maxWidth: 400
-      }}>
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: '100%',
+        p: 2,
+      }}
+    >
+      <Card
+        sx={{
+          p: 3,
+          width: '100%',
+          maxWidth: 400,
+        }}
+      >
         <Typography variant="h5" component="h1" gutterBottom align="center">
           Register
         </Typography>
@@ -120,7 +124,8 @@ const RegisterPage: React.FC = () => {
               },
               pattern: {
                 value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-                message: 'Password must contain at least one uppercase letter, one lowercase letter, one number and one special character',
+                message:
+                  'Password must contain at least one uppercase letter, one lowercase letter, one number and one special character',
               },
             })}
           />
@@ -148,7 +153,7 @@ const RegisterPage: React.FC = () => {
             }}
             {...register('confirmPassword', {
               required: 'Please confirm your password',
-              validate: value => value === password || 'Passwords do not match',
+              validate: (value) => value === password || 'Passwords do not match',
             })}
           />
 
@@ -170,7 +175,7 @@ const RegisterPage: React.FC = () => {
         </form>
       </Card>
     </Box>
-  );
-};
+  )
+}
 
-export default RegisterPage; 
+export default RegisterPage

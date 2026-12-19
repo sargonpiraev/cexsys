@@ -1,0 +1,53 @@
+{
+  "name": "cexsys",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "node -e \"console.log('noop build'); process.exit(0)\"",
+    "check-types": "turbo run check-types",
+    "format": "prettier --write \"**/*.{mjs,cjs,js,ts,tsx,md,json,yaml,yml}\"",
+    "npm:install": "npm install",
+    "nx:test:configlint": "alint check -c .alint.configlint.yaml",
+    "nx:test:fslint": "alint check -c .alint.fslint.yaml",
+    "prepare": "lefthook install",
+    "pulumi:import": "node node_modules/@sargonpiraev/shared/scripts/pulumi-app.mjs import",
+    "pulumi:preview": "node node_modules/@sargonpiraev/shared/scripts/pulumi-app.mjs preview",
+    "pulumi:up": "node node_modules/@sargonpiraev/shared/scripts/pulumi-app.mjs up",
+    "test": "npm run test:unit",
+    "test:build": "npm run build",
+    "test:check-types": "turbo run check-types",
+    "test:configlint": "alint check -c .alint.configlint.yaml",
+    "test:eslint": "eslint .",
+    "test:format": "prettier --check \"**/*.{mjs,cjs,js,ts,tsx,md,json,yaml,yml}\"",
+    "test:fslint": "alint check -c .alint.fslint.yaml",
+    "test:github:ci": "bash -c 'sha=$(git rev-parse HEAD); id=$(gh run list --commit \"$sha\" --limit 1 --json databaseId --jq \".[0].databaseId\"); gh run watch \"$id\" --exit-status || { gh run view \"$id\"; exit 1; }'",
+    "test:spec": "node -e \"console.log('noop test:spec'); process.exit(0)\"",
+    "test:spec:visual": "node -e \"console.log('noop test:spec:visual — N/A'); process.exit(0)\"",
+    "test:unit": "turbo run test:unit -- --passWithNoTests"
+  },
+  "dependencies": {
+    "@pulumi/github": "6.15.1",
+    "@pulumi/pulumi": "3.279.0",
+    "@sargonpiraev/shared": "git+ssh://git@github.com/sargonpiraev/shared.git#102acf825be4903824adeb47a75ca7e62fd38461"
+  },
+  "devDependencies": {
+    "@asamarts/alint": "0.24.0",
+    "@commitlint/cli": "21.2.2",
+    "@eslint/js": "^9.26.0",
+    "@types/node": "^22.19.0",
+    "eslint": "9.39.5",
+    "globals": "^16.0.0",
+    "lefthook": "2.1.10",
+    "prettier": "3.9.6",
+    "prettier-plugin-packagejson": "^3.0.2",
+    "turbo": "^2.10.3",
+    "typescript": "5.9.2",
+    "typescript-eslint": "^8.31.1"
+  },
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": ">=22"
+  }
+}

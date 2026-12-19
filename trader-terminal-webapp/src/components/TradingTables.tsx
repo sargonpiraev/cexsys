@@ -1,25 +1,25 @@
-import React, { useState } from 'react';
-import { Box, Tabs, Tab, Paper } from '@mui/material';
-import CurrentOrders from './CurrentOrders';
-import OrderHistory from './OrderHistory';
-import TradeOffers from './TradeOffers';
-import { Order, Trade } from '../types';
+import React, { useState } from 'react'
+import { Box, Tabs, Tab, Paper } from '@mui/material'
+import CurrentOrders from './CurrentOrders'
+import OrderHistory from './OrderHistory'
+import TradeOffers from './TradeOffers'
+import { Order, Trade } from '../types'
 
 interface TradingTablesProps {
-  currentOrders: Order[];
-  orderHistory: Order[];
-  trades: Trade[];
-  onCancelOrder: (orderId: string) => void;
+  currentOrders: Order[]
+  orderHistory: Order[]
+  trades: Trade[]
+  onCancelOrder: (orderId: string) => void
 }
 
 interface TabPanelProps {
-  children?: React.ReactNode;
-  index: number;
-  value: number;
+  children?: React.ReactNode
+  index: number
+  value: number
 }
 
 function TabPanel(props: TabPanelProps) {
-  const { children, value, index, ...other } = props;
+  const { children, value, index, ...other } = props
 
   return (
     <div
@@ -29,26 +29,22 @@ function TabPanel(props: TabPanelProps) {
       aria-labelledby={`trading-tables-tab-${index}`}
       {...other}
     >
-      {value === index && (
-        <Box sx={{ p: 1, height: '100%' }}>
-          {children}
-        </Box>
-      )}
+      {value === index && <Box sx={{ p: 1, height: '100%' }}>{children}</Box>}
     </div>
-  );
+  )
 }
 
 const TradingTables: React.FC<TradingTablesProps> = ({
   currentOrders,
   orderHistory,
   trades,
-  onCancelOrder
+  onCancelOrder,
 }) => {
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(0)
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
-    setValue(newValue);
-  };
+    setValue(newValue)
+  }
 
   return (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
@@ -76,7 +72,7 @@ const TradingTables: React.FC<TradingTablesProps> = ({
         </TabPanel>
       </Box>
     </Box>
-  );
-};
+  )
+}
 
-export default TradingTables; 
+export default TradingTables

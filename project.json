@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/@sargonpiraev/shared/packages/configlint-config/templates/project__project.json.schema.json",
+  "name": "cexsys",
+  "metadata": {
+    "portBegins": 51000
+  }
+}

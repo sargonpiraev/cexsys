@@ -1,18 +1,22 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom';
-import TradingPage from '../pages/TradingPage';
-import LoginPage from '../pages/LoginPage';
-import RegisterPage from '../pages/RegisterPage';
-import NotFoundPage from '../pages/NotFoundPage';
-import RootLayout from '../layouts/RootLayout';
-import AuthLayout from '../layouts/AuthLayout';
-import AuthGuard from '../components/AuthGuard';
-import ErrorBoundary from '../components/ErrorBoundary';
+import { createBrowserRouter, Navigate } from 'react-router-dom'
+import TradingPage from '../pages/TradingPage'
+import LoginPage from '../pages/LoginPage'
+import RegisterPage from '../pages/RegisterPage'
+import NotFoundPage from '../pages/NotFoundPage'
+import RootLayout from '../layouts/RootLayout'
+import AuthLayout from '../layouts/AuthLayout'
+import AuthGuard from '../components/AuthGuard'
+import ErrorBoundary from '../components/ErrorBoundary'
 
 export const router = createBrowserRouter([
   {
     path: '/',
     Component: RootLayout,
-    errorElement: <ErrorBoundary><NotFoundPage /></ErrorBoundary>,
+    errorElement: (
+      <ErrorBoundary>
+        <NotFoundPage />
+      </ErrorBoundary>
+    ),
     children: [
       {
         index: true,
@@ -53,4 +57,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]); 
+])

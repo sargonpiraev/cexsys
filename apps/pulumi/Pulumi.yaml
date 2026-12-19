@@ -1,0 +1,10 @@
+name: cexsys
+main: main.ts
+runtime:
+  name: nodejs
+  options:
+    typescript: false
+    nodeargs: '--import tsx/esm'
+description: cexsys Action System
+backend:
+  url: https://api.pulumi.com

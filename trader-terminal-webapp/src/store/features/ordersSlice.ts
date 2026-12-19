@@ -1,5 +1,5 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { Order } from '../../types';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { Order } from '../../types'
 
 const mockOrders: Order[] = [
   {
@@ -24,37 +24,37 @@ const mockOrders: Order[] = [
     status: 'filled',
     timestamp: Date.now() - 7200000,
   },
-];
+]
 
 interface OrdersState {
-  orders: Order[];
+  orders: Order[]
 }
 
 const initialState: OrdersState = {
   orders: mockOrders,
-};
+}
 
 const ordersSlice = createSlice({
   name: 'orders',
   initialState,
   reducers: {
     addOrder: (state, action: PayloadAction<Order>) => {
-      state.orders.unshift(action.payload);
+      state.orders.unshift(action.payload)
     },
     updateOrderStatus: (state, action: PayloadAction<{ id: string; status: Order['status'] }>) => {
-      const order = state.orders.find(o => o.id === action.payload.id);
+      const order = state.orders.find((o) => o.id === action.payload.id)
       if (order) {
-        order.status = action.payload.status;
+        order.status = action.payload.status
       }
     },
     cancelOrder: (state, action: PayloadAction<string>) => {
-      const order = state.orders.find(o => o.id === action.payload);
+      const order = state.orders.find((o) => o.id === action.payload)
       if (order) {
-        order.status = 'cancelled';
+        order.status = 'cancelled'
       }
     },
   },
-});
+})
 
-export const { addOrder, updateOrderStatus, cancelOrder } = ordersSlice.actions;
-export default ordersSlice.reducer; 
+export const { addOrder, updateOrderStatus, cancelOrder } = ordersSlice.actions
+export default ordersSlice.reducer

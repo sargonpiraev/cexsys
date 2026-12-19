@@ -17,10 +17,7 @@ export class AppController {
   }
 
   @Get('orderbook')
-  getOrderBook(
-    @Query('symbol') symbol: string,
-    @Query('limit') limit?: number,
-  ): OrderBook {
+  getOrderBook(@Query('symbol') symbol: string, @Query('limit') limit?: number): OrderBook {
     return this.appService.getOrderBook(symbol, limit);
   }
 

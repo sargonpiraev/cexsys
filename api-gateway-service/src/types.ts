@@ -30,4 +30,4 @@ export interface Trade {
   quantity: number;
   side: 'buy' | 'sell';
   timestamp: number;
-} 
+}

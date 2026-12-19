@@ -1,18 +1,27 @@
-import React, { useState } from 'react';
-import { Box, TextField, Button, Typography, Select, MenuItem, FormControl, InputLabel } from '@mui/material';
+import React, { useState } from 'react'
+import {
+  Box,
+  TextField,
+  Button,
+  Typography,
+  Select,
+  MenuItem,
+  FormControl,
+  InputLabel,
+} from '@mui/material'
 
 interface OrderFormProps {
-  selectedPair: string;
+  selectedPair: string
 }
 
 const OrderForm: React.FC<OrderFormProps> = ({ selectedPair }) => {
-  const [orderType, setOrderType] = useState<'limit' | 'market'>('limit');
-  const [side, setSide] = useState<'buy' | 'sell'>('buy');
-  const [price, setPrice] = useState('');
-  const [amount, setAmount] = useState('');
+  const [orderType, setOrderType] = useState<'limit' | 'market'>('limit')
+  const [side, setSide] = useState<'buy' | 'sell'>('buy')
+  const [price, setPrice] = useState('')
+  const [amount, setAmount] = useState('')
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault()
     // Implement order submission logic here
     console.log({
       pair: selectedPair,
@@ -20,11 +29,15 @@ const OrderForm: React.FC<OrderFormProps> = ({ selectedPair }) => {
       side,
       price: orderType === 'limit' ? parseFloat(price) : undefined,
       amount: parseFloat(amount),
-    });
-  };
+    })
+  }
 
   return (
-    <Box component="form" onSubmit={handleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+    <Box
+      component="form"
+      onSubmit={handleSubmit}
+      sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}
+    >
       <Typography variant="h6" sx={{ mb: 2, fontWeight: 'bold' }}>
         New Order
       </Typography>
@@ -83,7 +96,7 @@ const OrderForm: React.FC<OrderFormProps> = ({ selectedPair }) => {
         {side === 'buy' ? 'Buy' : 'Sell'} {selectedPair.split('/')[0]}
       </Button>
     </Box>
-  );
-};
+  )
+}
 
-export default OrderForm; 
+export default OrderForm

@@ -1,41 +1,33 @@
-import React, { useState } from 'react';
-import {
-  Box,
-  Button,
-  Container,
-  TextField,
-  Typography,
-  Paper,
-  Link
-} from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react'
+import { Box, Button, Container, TextField, Typography, Paper, Link } from '@mui/material'
+import { useNavigate } from 'react-router-dom'
 
 export const RegisterPage: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useNavigate()
   const [formData, setFormData] = useState({
     email: '',
     password: '',
     confirmPassword: '',
-  });
+  })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
+    const { name, value } = e.target
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
-    }));
-  };
+      [name]: value,
+    }))
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault()
     if (formData.password !== formData.confirmPassword) {
       // TODO: Add proper error handling
-      console.error('Passwords do not match');
-      return;
+      console.error('Passwords do not match')
+      return
     }
     // TODO: Implement registration logic
-    console.log('Registration attempt:', formData);
-  };
+    console.log('Registration attempt:', formData)
+  }
 
   return (
     <Container component="main" maxWidth="xs">
@@ -97,20 +89,11 @@ export const RegisterPage: React.FC = () => {
               value={formData.confirmPassword}
               onChange={handleChange}
             />
-            <Button
-              type="submit"
-              fullWidth
-              variant="contained"
-              sx={{ mt: 3, mb: 2 }}
-            >
+            <Button type="submit" fullWidth variant="contained" sx={{ mt: 3, mb: 2 }}>
               Sign Up
             </Button>
             <Box sx={{ textAlign: 'center' }}>
-              <Link
-                component="button"
-                variant="body2"
-                onClick={() => navigate('/login')}
-              >
+              <Link component="button" variant="body2" onClick={() => navigate('/login')}>
                 Already have an account? Sign In
               </Link>
             </Box>
@@ -118,5 +101,5 @@ export const RegisterPage: React.FC = () => {
         </Paper>
       </Box>
     </Container>
-  );
-}; 
+  )
+}

@@ -1,7 +1,7 @@
-import React from 'react';
-import { useForm } from 'react-hook-form';
-import { useNavigate, Link as RouterLink } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import React from 'react'
+import { useForm } from 'react-hook-form'
+import { useNavigate, Link as RouterLink } from 'react-router-dom'
+import { useSelector } from 'react-redux'
 import {
   Box,
   Card,
@@ -14,19 +14,19 @@ import {
   InputAdornment,
   IconButton,
   Alert,
-} from '@mui/material';
-import { Visibility, VisibilityOff } from '@mui/icons-material';
-import { LoginFormData } from '../types/auth';
-import { useAppDispatch } from '../hooks/useAppDispatch';
-import { login } from '../store/slices/authSlice';
-import { selectAuthLoading, selectAuthError } from '../store/selectors/auth';
+} from '@mui/material'
+import { Visibility, VisibilityOff } from '@mui/icons-material'
+import { LoginFormData } from '../types/auth'
+import { useAppDispatch } from '../hooks/useAppDispatch'
+import { login } from '../store/slices/authSlice'
+import { selectAuthLoading, selectAuthError } from '../store/selectors/auth'
 
 const LoginPage: React.FC = () => {
-  const navigate = useNavigate();
-  const dispatch = useAppDispatch();
-  const isLoading = useSelector(selectAuthLoading);
-  const error = useSelector(selectAuthError);
-  const [showPassword, setShowPassword] = React.useState(false);
+  const navigate = useNavigate()
+  const dispatch = useAppDispatch()
+  const isLoading = useSelector(selectAuthLoading)
+  const error = useSelector(selectAuthError)
+  const [showPassword, setShowPassword] = React.useState(false)
 
   const {
     register,
@@ -38,29 +38,33 @@ const LoginPage: React.FC = () => {
       password: '',
       rememberMe: false,
     },
-  });
+  })
 
   const onSubmit = async (data: LoginFormData) => {
-    const result = await dispatch(login(data));
+    const result = await dispatch(login(data))
     if (login.fulfilled.match(result)) {
-      navigate('/trading');
+      navigate('/trading')
     }
-  };
+  }
 
   return (
-    <Box sx={{ 
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      minHeight: '100%',
-      p: 2
-    }}>
-      <Card sx={{ 
-        p: 3,
-        width: '100%',
-        maxWidth: 400
-      }}>
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: '100%',
+        p: 2,
+      }}
+    >
+      <Card
+        sx={{
+          p: 3,
+          width: '100%',
+          maxWidth: 400,
+        }}
+      >
         <Typography variant="h5" component="h1" gutterBottom align="center">
           Login
         </Typography>
@@ -120,12 +124,7 @@ const LoginPage: React.FC = () => {
           />
 
           <FormControlLabel
-            control={
-              <Checkbox
-                color="primary"
-                {...register('rememberMe')}
-              />
-            }
+            control={<Checkbox color="primary" {...register('rememberMe')} />}
             label="Remember me"
           />
 
@@ -147,7 +146,7 @@ const LoginPage: React.FC = () => {
         </form>
       </Card>
     </Box>
-  );
-};
+  )
+}
 
-export default LoginPage; 
+export default LoginPage

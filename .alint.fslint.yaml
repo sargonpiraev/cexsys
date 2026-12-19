@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://alint.org/_alint/configuration/schema.json
+# Product consumer: file structure presets from @sargonpiraev/shared.
+version: 1
+
+respect_gitignore: false
+
+extends:
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__apps__webapp.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__apps__mobapp.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__apps__extapp.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__apps__localproxy.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__packages__oapi-client.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__packages__db-client.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__packages__scrape-client.yaml
+  - ./node_modules/@sargonpiraev/shared/packages/fslint-config/project__pulumi.yaml

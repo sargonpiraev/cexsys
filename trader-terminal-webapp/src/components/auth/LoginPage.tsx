@@ -1,35 +1,27 @@
-import React, { useState } from 'react';
-import { 
-  Box,
-  Button,
-  Container,
-  TextField,
-  Typography,
-  Paper,
-  Link
-} from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react'
+import { Box, Button, Container, TextField, Typography, Paper, Link } from '@mui/material'
+import { useNavigate } from 'react-router-dom'
 
 export const LoginPage: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useNavigate()
   const [formData, setFormData] = useState({
     email: '',
     password: '',
-  });
+  })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
+    const { name, value } = e.target
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
-    }));
-  };
+      [name]: value,
+    }))
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault()
     // TODO: Implement login logic
-    console.log('Login attempt:', formData);
-  };
+    console.log('Login attempt:', formData)
+  }
 
   return (
     <Container component="main" maxWidth="xs">
@@ -79,20 +71,11 @@ export const LoginPage: React.FC = () => {
               value={formData.password}
               onChange={handleChange}
             />
-            <Button
-              type="submit"
-              fullWidth
-              variant="contained"
-              sx={{ mt: 3, mb: 2 }}
-            >
+            <Button type="submit" fullWidth variant="contained" sx={{ mt: 3, mb: 2 }}>
               Sign In
             </Button>
             <Box sx={{ textAlign: 'center' }}>
-              <Link 
-                component="button"
-                variant="body2"
-                onClick={() => navigate('/register')}
-              >
+              <Link component="button" variant="body2" onClick={() => navigate('/register')}>
                 Don't have an account? Sign Up
               </Link>
             </Box>
@@ -100,5 +83,5 @@ export const LoginPage: React.FC = () => {
         </Paper>
       </Box>
     </Container>
-  );
-}; 
+  )
+}

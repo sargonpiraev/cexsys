@@ -1,39 +1,54 @@
-import React from 'react';
-import { Order } from '../types';
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Typography, Box } from '@mui/material';
+import React from 'react'
+import { Order } from '../types'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  Typography,
+  Box,
+} from '@mui/material'
 
 interface OrderHistoryProps {
-  orders: Order[];
+  orders: Order[]
 }
 
 const OrderHistory: React.FC<OrderHistoryProps> = ({ orders }) => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'filled':
-        return 'success.main';
+        return 'success.main'
       case 'cancelled':
-        return 'error.main';
+        return 'error.main'
       default:
-        return 'text.primary';
+        return 'text.primary'
     }
-  };
+  }
 
   return (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-      <Typography variant="h6" sx={{ mb: 2, fontWeight: 'bold' }}>Order History</Typography>
-      <TableContainer component={Paper} sx={{ 
-        flex: 1,
-        '& .MuiTableCell-root': {
-          py: 1.5,
-          fontSize: '0.875rem',
-        },
-        '& .MuiTableHead-root': {
-          backgroundColor: 'background.paper',
-        },
-        '& .MuiTableRow-root:hover': {
-          backgroundColor: 'action.hover',
-        }
-      }}>
+      <Typography variant="h6" sx={{ mb: 2, fontWeight: 'bold' }}>
+        Order History
+      </Typography>
+      <TableContainer
+        component={Paper}
+        sx={{
+          flex: 1,
+          '& .MuiTableCell-root': {
+            py: 1.5,
+            fontSize: '0.875rem',
+          },
+          '& .MuiTableHead-root': {
+            backgroundColor: 'background.paper',
+          },
+          '& .MuiTableRow-root:hover': {
+            backgroundColor: 'action.hover',
+          },
+        }}
+      >
         <Table stickyHeader size="small">
           <TableHead>
             <TableRow>
@@ -52,32 +67,34 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ orders }) => {
               <TableRow key={order.id} hover>
                 <TableCell>{order.pair}</TableCell>
                 <TableCell>{order.type}</TableCell>
-                <TableCell sx={{ 
-                  color: order.side === 'buy' ? 'success.main' : 'error.main',
-                  fontWeight: 'bold'
-                }}>
+                <TableCell
+                  sx={{
+                    color: order.side === 'buy' ? 'success.main' : 'error.main',
+                    fontWeight: 'bold',
+                  }}
+                >
                   {order.side.toUpperCase()}
                 </TableCell>
                 <TableCell align="right">{order.price.toFixed(2)}</TableCell>
                 <TableCell align="right">{order.amount.toFixed(4)}</TableCell>
                 <TableCell align="right">{order.total.toFixed(2)}</TableCell>
-                <TableCell sx={{ 
-                  color: getStatusColor(order.status),
-                  fontWeight: 'bold',
-                  textTransform: 'capitalize'
-                }}>
+                <TableCell
+                  sx={{
+                    color: getStatusColor(order.status),
+                    fontWeight: 'bold',
+                    textTransform: 'capitalize',
+                  }}
+                >
                   {order.status}
                 </TableCell>
-                <TableCell>
-                  {new Date(order.timestamp).toLocaleString()}
-                </TableCell>
+                <TableCell>{new Date(order.timestamp).toLocaleString()}</TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
       </TableContainer>
     </Box>
-  );
-};
+  )
+}
 
-export default OrderHistory; 
+export default OrderHistory

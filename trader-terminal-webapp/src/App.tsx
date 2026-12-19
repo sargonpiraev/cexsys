@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Box, CssBaseline, ThemeProvider, createTheme, Card } from '@mui/material'
+import { Box, CssBaseline, ThemeProvider, Card } from '@mui/material'
 import { useDispatch, useSelector } from 'react-redux'
 import OrderForm from './components/OrderForm'
 import OrderBookContainer from './components/OrderBookContainer'
@@ -7,11 +7,7 @@ import LoadingFlower from './components/LoadingFlower'
 import TradingPairSelector from './components/TradingPairSelector'
 import TradingTables from './components/TradingTables'
 import { setCurrentSymbol, selectCurrentSymbol } from './store/slices/tradingSlice'
-import { 
-  mockOrdersByPair, 
-  mockTradesByPair, 
-  tradingPairs 
-} from './mocks/mockData'
+import { mockOrdersByPair, mockTradesByPair, tradingPairs } from './mocks/mockData'
 import TradingChartContainer from './components/TradingChartContainer'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { theme } from './theme'
@@ -60,26 +56,30 @@ const App: React.FC = () => {
           <Route path="/" element={<Navigate to="/login" replace />} />
         </Routes>
       </BrowserRouter>
-      <Box sx={{ 
-        height: '100vh',
-        width: '100vw',
-        display: 'grid',
-        gridTemplateColumns: '2fr 1fr',
-        gridTemplateRows: '2fr 1fr',
-        gap: 1,
-        p: 1,
-        overflow: 'hidden'
-      }}>
-        <Card sx={{ 
+      <Box
+        sx={{
+          height: '100vh',
+          width: '100vw',
+          display: 'grid',
+          gridTemplateColumns: '2fr 1fr',
+          gridTemplateRows: '2fr 1fr',
+          gap: 1,
           p: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          gridColumn: '1',
-          gridRow: '1',
-          minHeight: '66.67vh',
-          height: '100%',
-          position: 'relative'
-        }}>
+          overflow: 'hidden',
+        }}
+      >
+        <Card
+          sx={{
+            p: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            gridColumn: '1',
+            gridRow: '1',
+            minHeight: '66.67vh',
+            height: '100%',
+            position: 'relative',
+          }}
+        >
           <Box sx={{ mb: 1, flexShrink: 0 }}>
             <TradingPairSelector
               pairs={tradingPairs}
@@ -87,11 +87,13 @@ const App: React.FC = () => {
               onPairChange={handlePairChange}
             />
           </Box>
-          <Box sx={{ 
-            flex: 1,
-            position: 'relative',
-            minHeight: 0
-          }}>
+          <Box
+            sx={{
+              flex: 1,
+              position: 'relative',
+              minHeight: 0,
+            }}
+          >
             <TradingChartContainer />
           </Box>
         </Card>
@@ -114,4 +116,4 @@ const App: React.FC = () => {
   )
 }
 
-export default App 
+export default App

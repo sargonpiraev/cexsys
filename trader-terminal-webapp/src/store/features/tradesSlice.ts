@@ -1,5 +1,5 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { Trade } from '../../types';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { Trade } from '../../types'
 
 const mockTrades: Trade[] = [
   {
@@ -26,25 +26,25 @@ const mockTrades: Trade[] = [
     side: 'sell',
     timestamp: Date.now() - 5400000,
   },
-];
+]
 
 interface TradesState {
-  trades: Trade[];
+  trades: Trade[]
 }
 
 const initialState: TradesState = {
   trades: mockTrades,
-};
+}
 
 const tradesSlice = createSlice({
   name: 'trades',
   initialState,
   reducers: {
     addTrade: (state, action: PayloadAction<Trade>) => {
-      state.trades.unshift(action.payload);
+      state.trades.unshift(action.payload)
     },
   },
-});
+})
 
-export const { addTrade } = tradesSlice.actions;
-export default tradesSlice.reducer; 
+export const { addTrade } = tradesSlice.actions
+export default tradesSlice.reducer

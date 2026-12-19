@@ -1,7 +1,6 @@
 import { ClientsModule, Transport } from '@nestjs/microservices';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 
-
 export const kafkaClientModule = ClientsModule.registerAsync([
   {
     name: 'KAFKA_CLIENT',
@@ -20,4 +19,4 @@ export const kafkaClientModule = ClientsModule.registerAsync([
     }),
     inject: [ConfigService],
   },
-]); 
+]);

@@ -1,3 +1,10 @@
+node_modules
+.turbo
 .DS_Store
 .env
 .cursor/mcp.json
+
+# Action System stack
+apps/pulumi/.env
+apps/pulumi/infra/.env
+apps/pulumi/infra/.pulumi/

@@ -1,9 +1,9 @@
-import React from 'react';
-import { Box, Typography, Button } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import React from 'react'
+import { Box, Typography, Button } from '@mui/material'
+import { useNavigate } from 'react-router-dom'
 
 const NotFoundPage: React.FC = () => {
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
   return (
     <Box
@@ -26,15 +26,11 @@ const NotFoundPage: React.FC = () => {
       <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
         The page you are looking for does not exist or has been moved.
       </Typography>
-      <Button
-        variant="contained"
-        color="primary"
-        onClick={() => navigate('/')}
-      >
+      <Button variant="contained" color="primary" onClick={() => navigate('/')}>
         Go Home
       </Button>
     </Box>
-  );
-};
+  )
+}
 
-export default NotFoundPage; 
+export default NotFoundPage

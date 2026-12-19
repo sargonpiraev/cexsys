@@ -7,11 +7,7 @@ import LoadingFlower from '../components/LoadingFlower'
 import TradingPairSelector from '../components/TradingPairSelector'
 import TradingTables from '../components/TradingTables'
 import { setCurrentSymbol, selectCurrentSymbol } from '../store/slices/tradingSlice'
-import { 
-  mockOrdersByPair, 
-  mockTradesByPair, 
-  tradingPairs 
-} from '../mocks/mockData'
+import { mockOrdersByPair, mockTradesByPair, tradingPairs } from '../mocks/mockData'
 import TradingChartContainer from '../components/TradingChartContainer'
 
 const TradingPage: React.FC = () => {
@@ -42,26 +38,30 @@ const TradingPage: React.FC = () => {
   }
 
   return (
-    <Box sx={{ 
-      height: '100vh',
-      width: '100vw',
-      display: 'grid',
-      gridTemplateColumns: '2fr 1fr',
-      gridTemplateRows: '2fr 1fr',
-      gap: 1,
-      p: 1,
-      overflow: 'hidden'
-    }}>
-      <Card sx={{ 
+    <Box
+      sx={{
+        height: '100vh',
+        width: '100vw',
+        display: 'grid',
+        gridTemplateColumns: '2fr 1fr',
+        gridTemplateRows: '2fr 1fr',
+        gap: 1,
         p: 1,
-        display: 'flex',
-        flexDirection: 'column',
-        gridColumn: '1',
-        gridRow: '1',
-        minHeight: '66.67vh',
-        height: '100%',
-        position: 'relative'
-      }}>
+        overflow: 'hidden',
+      }}
+    >
+      <Card
+        sx={{
+          p: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          gridColumn: '1',
+          gridRow: '1',
+          minHeight: '66.67vh',
+          height: '100%',
+          position: 'relative',
+        }}
+      >
         <Box sx={{ mb: 1, flexShrink: 0 }}>
           <TradingPairSelector
             pairs={tradingPairs}
@@ -69,11 +69,13 @@ const TradingPage: React.FC = () => {
             onPairChange={handlePairChange}
           />
         </Box>
-        <Box sx={{ 
-          flex: 1,
-          position: 'relative',
-          minHeight: 0
-        }}>
+        <Box
+          sx={{
+            flex: 1,
+            position: 'relative',
+            minHeight: 0,
+          }}
+        >
           <TradingChartContainer />
         </Box>
       </Card>
@@ -95,4 +97,4 @@ const TradingPage: React.FC = () => {
   )
 }
 
-export default TradingPage 
+export default TradingPage

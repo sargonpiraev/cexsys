@@ -18,6 +18,6 @@ prepare().then(() => {
       <Provider store={store}>
         <App />
       </Provider>
-    </React.StrictMode>,
+    </React.StrictMode>
   )
-}) 
+})

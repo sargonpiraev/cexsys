@@ -25,7 +25,7 @@ export const tradingPairs: TradingPair[] = [
     price: 100,
     change24h: 5.7,
   },
-];
+]
 
 const generateCandles = (basePrice: number, volatility: number): Candle[] => {
   return Array.from({ length: 100 }, (_, i) => {
@@ -53,7 +53,11 @@ export const mockCandlesByPair: Record<string, Candle[]> = {
   'SOL/USDT': generateCandles(100, 5),
 }
 
-const generateOrderBookEntry = (basePrice: number, isBid: boolean, volatility: number): OrderBookEntry => {
+const generateOrderBookEntry = (
+  basePrice: number,
+  isBid: boolean,
+  volatility: number
+): OrderBookEntry => {
   const price = basePrice + (isBid ? -1 : 1) * Math.random() * volatility
   const amount = Math.random() * 10
   return {
@@ -65,22 +69,28 @@ const generateOrderBookEntry = (basePrice: number, isBid: boolean, volatility: n
 
 export const mockOrderBookByPair: Record<string, OrderBook> = {
   'BTC/USDT': {
-    bids: Array.from({ length: 20 }, () => generateOrderBookEntry(50000, true, 100))
-      .sort((a, b) => b.price - a.price),
-    asks: Array.from({ length: 20 }, () => generateOrderBookEntry(50000, false, 100))
-      .sort((a, b) => a.price - b.price),
+    bids: Array.from({ length: 20 }, () => generateOrderBookEntry(50000, true, 100)).sort(
+      (a, b) => b.price - a.price
+    ),
+    asks: Array.from({ length: 20 }, () => generateOrderBookEntry(50000, false, 100)).sort(
+      (a, b) => a.price - b.price
+    ),
   },
   'ETH/USDT': {
-    bids: Array.from({ length: 20 }, () => generateOrderBookEntry(3000, true, 50))
-      .sort((a, b) => b.price - a.price),
-    asks: Array.from({ length: 20 }, () => generateOrderBookEntry(3000, false, 50))
-      .sort((a, b) => a.price - b.price),
+    bids: Array.from({ length: 20 }, () => generateOrderBookEntry(3000, true, 50)).sort(
+      (a, b) => b.price - a.price
+    ),
+    asks: Array.from({ length: 20 }, () => generateOrderBookEntry(3000, false, 50)).sort(
+      (a, b) => a.price - b.price
+    ),
   },
   'SOL/USDT': {
-    bids: Array.from({ length: 20 }, () => generateOrderBookEntry(100, true, 5))
-      .sort((a, b) => b.price - a.price),
-    asks: Array.from({ length: 20 }, () => generateOrderBookEntry(100, false, 5))
-      .sort((a, b) => a.price - b.price),
+    bids: Array.from({ length: 20 }, () => generateOrderBookEntry(100, true, 5)).sort(
+      (a, b) => b.price - a.price
+    ),
+    asks: Array.from({ length: 20 }, () => generateOrderBookEntry(100, false, 5)).sort(
+      (a, b) => a.price - b.price
+    ),
   },
 }
 
@@ -89,7 +99,7 @@ const generateOrders = (pair: string, basePrice: number): Order[] => {
     const timestamp = Date.now() - i * 60000
     const price = basePrice + Math.random() * 100 - 50
     const amount = Math.random() * 10
-    const status = i < 10 ? 'open' : (i < 30 ? 'filled' : 'cancelled')
+    const status = i < 10 ? 'open' : i < 30 ? 'filled' : 'cancelled'
 
     return {
       id: `order-${pair}-${i}`,
@@ -167,4 +177,4 @@ export const mockOrderBooks: Record<string, OrderBookType> = {
       { price: 3050, amount: 0.7, total: 2135 },
     ],
   },
-}; 
+}

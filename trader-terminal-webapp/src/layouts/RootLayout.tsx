@@ -1,6 +1,6 @@
-import React from 'react';
-import { Box, CssBaseline, ThemeProvider, createTheme } from '@mui/material';
-import { Outlet } from 'react-router-dom';
+import React from 'react'
+import { Box, CssBaseline, ThemeProvider, createTheme } from '@mui/material'
+import { Outlet } from 'react-router-dom'
 
 const theme = createTheme({
   palette: {
@@ -44,22 +44,24 @@ const theme = createTheme({
       },
     },
   },
-});
+})
 
 const RootLayout: React.FC = () => {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Box sx={{ 
-        height: '100vh',
-        width: '100vw',
-        overflow: 'hidden',
-        bgcolor: 'background.default',
-      }}>
+      <Box
+        sx={{
+          height: '100vh',
+          width: '100vw',
+          overflow: 'hidden',
+          bgcolor: 'background.default',
+        }}
+      >
         <Outlet />
       </Box>
     </ThemeProvider>
-  );
-};
+  )
+}
 
-export default RootLayout; 
+export default RootLayout

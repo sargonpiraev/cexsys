@@ -1,5 +1,5 @@
-import React from 'react';
-import { Box, keyframes } from '@mui/material';
+import React from 'react'
+import { Box, keyframes } from '@mui/material'
 
 const spin = keyframes`
   0% {
@@ -8,7 +8,7 @@ const spin = keyframes`
   100% {
     transform: rotate(360deg);
   }
-`;
+`
 
 const pulse = keyframes`
   0% {
@@ -23,7 +23,7 @@ const pulse = keyframes`
     transform: scale(1);
     opacity: 1;
   }
-`;
+`
 
 const LoadingFlower: React.FC = () => {
   return (
@@ -94,7 +94,7 @@ const LoadingFlower: React.FC = () => {
         Loading...
       </Box>
     </Box>
-  );
-};
+  )
+}
 
-export default LoadingFlower; 
+export default LoadingFlower
