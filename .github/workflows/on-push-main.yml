@@ -1,6 +1,7 @@
 name: on-push-main
 
 on:
+  workflow_call:
   push:
     branches: [main]
   pull_request:
@@ -9,9 +10,69 @@ permissions:
   contents: read
 
 jobs:
-  ci:
-    uses: sargonpiraev/shared/.github/workflows/on-push-main.yml@main
-    secrets: inherit
-    with:
-      skip-audit: true
-      skip-spec: true
+  fslint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup-node-npm-ci
+        with:
+          shared-read-token: ${{ secrets.SHARED_READ_TOKEN }}
+      - run: npm run test:fslint
+
+  configlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup-node-npm-ci
+        with:
+          shared-read-token: ${{ secrets.SHARED_READ_TOKEN }}
+      - run: npm run test:configlint
+
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup-node-npm-ci
+        with:
+          shared-read-token: ${{ secrets.SHARED_READ_TOKEN }}
+      - run: npm run test:format
+
+  lint:
+    runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup-node-npm-ci
+        with:
+          shared-read-token: ${{ secrets.SHARED_READ_TOKEN }}
+      - run: npm run test:eslint
+
+  check-types:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup-node-npm-ci
+        with:
+          shared-read-token: ${{ secrets.SHARED_READ_TOKEN }}
+      - run: npm run test:check-types
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup-node-npm-ci
+        with:
+          shared-read-token: ${{ secrets.SHARED_READ_TOKEN }}
+      - run: npm run build
+
+  test-unit:
+    runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup-node-npm-ci
+        with:
+          shared-read-token: ${{ secrets.SHARED_READ_TOKEN }}
+      - run: npm run test:unit
